@@ -14,7 +14,7 @@ imgContainer.style.top = Math.floor(Math.random() * window.innerHeight) + "px";
 button.addEventListener("click", onClick);
 
 function onClick() {
-    if (counter <= 41) {
+    if (counter <= 42) {
 
         // Create a duplicate of the image
         var clone = img.cloneNode(true);
@@ -30,17 +30,21 @@ function onClick() {
         console.log(counter);
         counter++
     }
-    if (counter === 40) {
-        button.addEventListener("click", showButtonMessage);
-    }
+ 
     if (counter === 41) {
+        button.addEventListener("click", showButtonMessage);
+    } 
+    if (counter === 42) {
+        
         button.style.pointerEvents = "none"; // Disable button after 41 clicks
         clone.style.pointerEvents = "auto";
         clone.style.cursor = "pointer";
         clone.addEventListener("click", aprilFools);
 
         catAttackText.style.cursor = "pointer";
-        catAttackText.addEventListener("click", showMessage);
+        catAttackText.addEventListener("click", showMessage)
+
+        console.log("YAY! You found the hidden message :)");
     }
 }
 
@@ -50,7 +54,7 @@ function aprilFools() {
 
 function showMessage() {
     alert("Meow, the message is not here")
-    console.log("You found the hidden message :)");
+    
 }
 
 function showButtonMessage() {
